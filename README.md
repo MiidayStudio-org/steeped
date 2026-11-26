@@ -1,133 +1,124 @@
-# London Coffee — Premium Cafe Landing Hero
+# Steeped — Performance Cold Brew Coffee
 
-An editorial, premium café campaign website designed to capture the heritage of London and the rich elegance of handcrafted coffee. Built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, and **TypeScript**.
-
----
-
-## ☕ The Concept: London Heritage meets Artisanal Coffee
-
-Unlike generic cafe templates, **London Coffee** is designed around a premium brand identity. The goal of this project is to build an immersive, single-section editorial landing experience that immediately sets a sophisticated tone:
-*   **The Palette:** A luxurious combination of deep forest green backgrounds, rich espresso tones, warm ivory text, and understated gold accents.
-*   **The Typography:** A striking contrast of editorial serif headings (`Cormorant Garamond`), elegant script detailing (`Alex Brush`), and clean modern navigation (`Inter`).
-*   **The Atmosphere:** A subtle watermark of the London Skyline (with the Big Ben tower) blending into the background, coupled with layered coffee elements for a tactile 3D feel.
-*   **Visual-First Design:** Clean, slow animations that fade components and raise the primary coffee cups into view upon loading, fully respecting accessibility rules (`prefers-reduced-motion`).
+An editorial, interactive D2C coffee brand website built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4**, **Three.js**, **GSAP**, and **Lenis**. Designed around a warm Swiss-editorial aesthetic with a shape-shifting 3D WebGL hero, glossy studio product showcase, slide-out cart drawer, and buttery smooth scrolling.
 
 ---
 
 ## ✨ Features
 
--   **Layered Visual Composition:** Separated layers for background watermarks and foreground coffee products (`coffee1.png` - Caramel coffee) for parallax-like depth.
--   **Editorial Layout:** Uses custom text-alignment and positioning that balances luxury print media layout and modern web standards.
--   **Integrated Navigation:** A sleek pill-shaped overlay navigation bar centered at the top, featuring aesthetic architectural icon details.
--   **Tailwind CSS v4 Integration:** Built with the latest Tailwind v4 engine, leveraging `@theme` directives directly in CSS instead of a legacy configuration file.
--   **Accessibility & Reduced Motion:** Uses CSS media queries to bypass animations for users with system-level `prefers-reduced-motion` enabled.
--   **Modern React 19 + Next.js 16 Setup:** Fully typed and ready for production builds.
+- **Interactive 3D WebGL Can Showcase (`CoffeeCan3D`):** Real-time Three.js 355 ml aluminum can with procedural condensation droplets, starburst compass badge, `Steeped` serif typography, orbiting 3D roasted coffee beans, cursor tilt, and 360° drag rotation.
+- **Shape-Shifting Flavor Hero (`DialedHero`):** Full-bleed gradient backdrop and floating top-right `Buy Now` card that seamlessly shift across **Original Black** (Crimson), **Toasted Vanilla** (Cobalt Blue), and **Smooth Mocha** (Plum Burgundy).
+- **Studio Tabletop Product Showcase (`ProductShowcase`):** 3-column upright `CanVisual` studio grid with contact shadows, inverted tabletop mirror reflections, `Monthly Subscription (Save 15%) / One-Time Purchase` toggle, and `Prev` / dial-tick / `Next` controls spanning all 4 SKUs (including the 3-can `Variety Pack`).
+- **Slide-Out Cart Drawer (`CartDrawer` & `CartContext`):** Persistent bag state with `$60` free-shipping progress bar, quantity controls, item removal, Lenis background scroll locking, and order confirmation state.
+- **Editorial Sections (`4 / 8` Grid):**
+  - **Steeped for Teams (`EditorialStatement`):** Wholesale studio stocking section with parallax photography and sample-drop request form.
+  - **Testimonials (`TestimonialsSection`):** 3-column flat studio review cards.
+  - **FAQ (`FaqSection`):** Clean hairline accordion for cold brew, subscription, and wholesale questions.
+  - **Newsletter & Monumental Footer (`EmailCtaFooter`):** Minimal email signup and full-width `Steeped` display wordmark.
+- **Buttery Smooth Scrolling (`LenisProvider`):** Low-inertia Lenis (`lerp: 0.06`) synchronized directly with `gsap.ticker` and `ScrollTrigger.update`, plus smooth `#section` anchor transitions and scroll-scrubbed parallax.
+- **Secret Easter Egg (`LiquidEasterEgg`):** Typing `STEEPED` or `SADNESS` anywhere on the page (or clicking the footer trigger) activates a full-screen vermilion wave unlocking promo code `STEEPED5`.
+- **Custom App Icons:** Vector starburst `app/icon.svg` and `180×180` PNG `app/apple-icon.tsx`.
 
 ---
 
-## 🛠️ Tech Stack & Dependencies
+## 🛠️ Tech Stack
 
-*   **Next.js 16 (App Router):** Modern routing structure and server-side components.
-*   **React 19:** Utilizing the latest rendering optimizations.
-*   **Tailwind CSS v4:** Modern styling with direct CSS configurations.
-*   **TypeScript:** Type safety across components and templates.
-*   **Lucide React:** Icon package for supplementary UI states.
+- **Framework:** Next.js `16.3.2` (App Router) & React `19.2.8`
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with `@theme` tokens
+- **Typography:** `Instrument Serif` (editorial display headings & wordmarks) + `Plus Jakarta Sans` (body & micro-labels) via `next/font/google`
+- **3D & Motion:** `three` (`@types/three`), `gsap` (`@gsap/react`, `ScrollTrigger`), `lenis` (`lenis/react`)
+- **Icons:** `lucide-react`
 
 ---
 
-## 📁 Project Structure
+## 📁 Active Project Structure
 
 ```text
-london-coffee/
+Coffee-cafe/
 ├── app/
-│   ├── favicon.ico          # Cafe favicon asset
-│   ├── globals.css          # Custom imports, fonts (@theme values) & keyframe animations
-│   ├── layout.tsx           # Main root layout wrapper
-│   └── page.tsx             # Main container rendering LondonCoffeeHero
+│   ├── apple-icon.tsx          # Dynamic 180x180 Apple touch icon (next/og)
+│   ├── globals.css             # Tailwind v4 @theme palette & animation keyframes
+│   ├── icon.svg                # Steeped starburst favicon
+│   ├── layout.tsx              # Root layout, Google Fonts, CartProvider, Preloader, LenisProvider
+│   └── page.tsx                # Renders CalibreHome
+├── lib/
+│   └── coffeeData.ts           # Flavors, hero palettes, testimonials, and FAQ data
 ├── components/
-│   └── hero/
-│       ├── LondonCoffeeHero.tsx   # Core coordinator component for the hero section
-│       ├── HeroNavigation.tsx     # Pill-shaped navigational header with custom SVGs
-│       ├── HeroContent.tsx        # Central bold headers, script subtitle & CTAs
-│       ├── CoffeeComposition.tsx  # Dynamic layout of emerging coffee cups & accents
-│       └── HeroDecorations.tsx    # Skyline background watermark layer
-├── public/
-│   └── images/              # Highly curated PNG/WebP assets
-│       ├── background.png   # London skyline watermark image
-│       ├── bean.png         # Roasted coffee bean asset
-│       ├── choclate.png     # Premium chocolate pieces (note spelling in folder)
-│       ├── coffee1.png      # Hero Caramel coffee cup
-│       ├── coffee2.png      # Vanilla coffee cup
-│       ├── coffee3.png      # Mocha coffee cup
-│       └── flower.png       # Vanilla flower + pods
-├── package.json             # Scripts & dependency definitions
-├── tsconfig.json            # TypeScript configuration compiler rules
-└── next.config.ts           # Next.js platform configuration
+│   ├── cart/
+│   │   ├── CartContext.tsx     # Cart state, totals, and free-shipping threshold ($60)
+│   │   └── CartDrawer.tsx      # Slide-out cart drawer with Lenis scroll lock
+│   ├── effects/
+│   │   └── LiquidEasterEgg.tsx # Secret keyboard/click liquid promo overlay
+│   ├── faq/
+│   │   └── FaqSection.tsx      # Hairline FAQ accordion
+│   ├── footer/
+│   │   └── EmailCtaFooter.tsx  # Newsletter CTA & monumental Steeped footer
+│   ├── hero/
+│   │   ├── CanVisual.tsx       # Crisp upright SVG can artwork (normal & tight tabletop modes)
+│   │   ├── CoffeeCan3D.tsx     # Three.js WebGL 3D can, floating beans & CanvasTexture
+│   │   └── DialedHero.tsx      # Shape-shifting full-bleed hero & top-right Buy Now card
+│   ├── home/
+│   │   └── CalibreHome.tsx     # Main page coordinator
+│   ├── loading/
+│   │   └── Preloader.tsx       # GSAP intro preloader (0% -> 100%)
+│   ├── nav/
+│   │   └── Navbar.tsx          # Full-width transparent-to-frosted editorial navbar
+│   ├── reviews/
+│   │   └── TestimonialsSection.tsx
+│   ├── scroll/
+│   │   └── LenisProvider.tsx   # GSAP-synced Lenis smooth scroll wrapper
+│   ├── shop/
+│   │   └── ProductShowcase.tsx # 3-column studio tabletop showcase & carousel
+│   └── statement/
+│       └── EditorialStatement.tsx # Steeped for Teams & wholesale sample form
+└── public/
+    └── images/                 # Studio & editorial photography assets
 ```
 
 ---
 
-## 🎨 Design System (Theme Variables)
+## 🎨 Theme Tokens (`app/globals.css`)
 
-Configure theme variables directly in [`app/globals.css`](file:///c:/Users/nishk/OneDrive/Desktop/project/london%20coffee/app/globals.css) inside `@theme`:
-
-| Token | CSS Variable | Color Value | Description |
+| Token | CSS Variable | Hex | Usage |
 | :--- | :--- | :--- | :--- |
-| **Cream** | `--color-brand-cream` | `#F4EFE6` | Primary background color of the hero panel. |
-| **Outer Background** | `--color-brand-outer` | `#241A15` | Dark brown container wrap. |
-| **Espresso** | `--color-brand-espresso` | `#2A1B16` | Main text color & primary button tone. |
-| **Gold** | `--color-brand-gold` | `#B88A24` | Accents, script highlights, and borders. |
-| **Bright Gold** | `--color-brand-gold-bright` | `#DDAA33` | Hover states and bright callouts. |
-| **Green** | `--color-brand-green` | `#163C30` | Forest green option for supplementary accents. |
+| **Paper** | `--color-paper` | `#fcfcfc` | Primary editorial page background |
+| **Off-White** | `--color-offwhite` | `#f2f2f2` | Quick-buy card & review card fill |
+| **Warm Grey** | `--color-warmgrey` | `#e4dfdb` | Teams/FAQ soft neutral surfaces |
+| **Espresso** | `--color-espresso` | `#281b13` | Primary ink & hairline borders |
+| **Espresso Black** | `--color-espresso-black` | `#140e0a` | Footer surface |
+| **Crimson** | `--color-crimson` | `#c10017` | Original Black accent |
+| **Cobalt** | `--color-cobalt` | `#2b95c5` | Toasted Vanilla accent |
+| **Mocha** | `--color-mocha` | `#671f31` | Smooth Mocha accent |
+| **Vermilion** | `--color-vermilion` | `#ff4c24` | Easter egg & highlight accent |
 
 ---
 
-## ⚙️ Installation & Development Setup
-
-Follow these steps to run the café project locally:
+## ⚙️ Getting Started
 
 ### 1. Prerequisites
-Ensure you have **Node.js** (v18.x or later) installed on your system. You can verify this by running:
-```bash
-node -v
-npm -v
-```
+
+- **Node.js** v18 or later (tested on Node `v24.16.0` / npm `11.13.0`)
 
 ### 2. Install Dependencies
-Navigate to the root directory of the project in your terminal and install the required npm packages:
+
 ```bash
 npm install
 ```
 
-### 3. Run the Development Server
-Start the Next.js development server:
+### 3. Run Development Server
+
 ```bash
 npm run dev
 ```
-Once started, the application will be accessible at:
-👉 **[http://localhost:3000](http://localhost:3000)**
 
-*The page supports Hot Module Replacement (HMR) and will auto-update as you edit components.*
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 4. Build for Production
-To generate an optimized build for production, run:
+### 4. Typecheck, Lint & Production Build
+
 ```bash
-npm run build
-```
-This builds the site and places the production-ready code inside the `.next` directory.
-
-To test the production build locally, run:
-```bash
+npx tsc --noEmit
+npx next build --webpack
 npm run start
 ```
 
----
-
-## 🎥 Animations Spec
-
-All animations are configured in CSS using native GPU-accelerated transforms for maximum performance:
-1.  **Header Fade-in:** The Navigation Pill enters smoothly from the top with `fadeIn`.
-2.  **Editorial Rise:** The titles, paragraphs, and buttons use `fadeInUp` with graduated delays (`300ms`, `450ms`, `650ms`, `800ms`) to create a storytelling flow.
-3.  **Cup Emergence:** The primary cup rises from below utilizing `cupCenter` animation:
-    *   Starting position: scale `0.9` shifted down `50px`.
-    *   Final position: scale `1.15` and a soft `12deg` rotation.
+> **Note:** On Windows environments where Turbopack encounters child-process PostCSS restrictions, `npx next build --webpack` produces the full static production build cleanly.
