@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -79,31 +80,39 @@ export default function ProductShowcase() {
               Small-batch cold brew delivered monthly. Your ritual, fully Steeped.
             </h2>
 
-            {/* Subtle editorial cadence toggle */}
-            <div className="flex flex-wrap items-center gap-4 text-xs">
-              <button
-                type="button"
-                onClick={() => setPurchaseType('subscribe')}
-                className={`pb-0.5 border-b transition-colors cursor-pointer ${
-                  purchaseType === 'subscribe'
-                    ? 'border-espresso text-espresso font-medium'
-                    : 'border-transparent text-espresso/50 hover:text-espresso'
-                }`}
+            {/* Subtle editorial cadence toggle + Shop all route */}
+            <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setPurchaseType('subscribe')}
+                  className={`pb-0.5 border-b transition-colors cursor-pointer ${
+                    purchaseType === 'subscribe'
+                      ? 'border-espresso text-espresso font-medium'
+                      : 'border-transparent text-espresso/50 hover:text-espresso'
+                  }`}
+                >
+                  Monthly Subscription (Save 15%)
+                </button>
+                <span className="text-espresso/25">/</span>
+                <button
+                  type="button"
+                  onClick={() => setPurchaseType('one-time')}
+                  className={`pb-0.5 border-b transition-colors cursor-pointer ${
+                    purchaseType === 'one-time'
+                      ? 'border-espresso text-espresso font-medium'
+                      : 'border-transparent text-espresso/50 hover:text-espresso'
+                  }`}
+                >
+                  One-Time Purchase
+                </button>
+              </div>
+              <Link
+                href="/products"
+                className="text-espresso/75 hover:text-espresso underline underline-offset-4 transition-colors"
               >
-                Monthly Subscription (Save 15%)
-              </button>
-              <span className="text-espresso/25">/</span>
-              <button
-                type="button"
-                onClick={() => setPurchaseType('one-time')}
-                className={`pb-0.5 border-b transition-colors cursor-pointer ${
-                  purchaseType === 'one-time'
-                    ? 'border-espresso text-espresso font-medium'
-                    : 'border-transparent text-espresso/50 hover:text-espresso'
-                }`}
-              >
-                One-Time Purchase
-              </button>
+                Shop all cold brews →
+              </Link>
             </div>
           </div>
         </div>
@@ -219,7 +228,12 @@ export default function ProductShowcase() {
                 {/* Clean Single-Line Product Metadata Bar Underneath */}
                 <div className="flex items-center justify-between pt-3 px-1 text-xs">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-espresso font-normal">{flavor.name}</span>
+                    <Link
+                      href={`/products/${flavor.id}`}
+                      className="text-espresso font-normal hover:text-crimson transition-colors"
+                    >
+                      {flavor.name}
+                    </Link>
                     <span className="text-espresso/45">355ml</span>
                   </div>
                   <div className="flex items-center gap-3">

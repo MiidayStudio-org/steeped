@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -71,6 +72,12 @@ export default function EditorialStatement() {
             <p className="text-sm text-espresso/75 max-w-[460px] leading-relaxed">
               Keep your studio or workspace stocked with cold-extracted single-origin coffee delivered monthly. Teams of 15 to 500+ receive wholesale case pricing and complimentary tasting drops.
             </p>
+            <Link
+              href="/steeped-for-teams"
+              className="inline-block text-xs text-espresso underline underline-offset-4 hover:text-crimson transition-colors"
+            >
+              Explore Steeped for Teams &amp; volume estimator →
+            </Link>
 
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div className="relative aspect-[16/10] overflow-hidden bg-espresso/5">

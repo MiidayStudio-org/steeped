@@ -374,7 +374,7 @@ export default function CoffeeCan3D({ flavor }: CoffeeCan3DProps) {
 
   return (
     <div className="relative w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing select-none">
-      <div ref={mountRef} className="relative w-full h-full min-h-[340px] sm:min-h-[420px]" />
+      <div ref={mountRef} className="relative w-full h-full min-h-[300px] sm:min-h-[420px]" />
     </div>
   );
 }

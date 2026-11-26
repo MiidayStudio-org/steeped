@@ -5,6 +5,7 @@ import "./globals.css";
 import LenisProvider from "@/components/scroll/LenisProvider";
 import { CartProvider } from "@/components/cart/CartContext";
 import Preloader from "@/components/loading/Preloader";
+import SiteShell from "@/components/layout/SiteShell";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -42,7 +43,9 @@ export default function RootLayout({
       >
         <CartProvider>
           <Preloader />
-          <LenisProvider>{children}</LenisProvider>
+          <LenisProvider>
+            <SiteShell>{children}</SiteShell>
+          </LenisProvider>
         </CartProvider>
       </body>
     </html>

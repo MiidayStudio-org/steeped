@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -44,7 +45,7 @@ export default function EmailCtaFooter({ onTriggerEasterEgg }: EmailCtaFooterPro
 
   return (
     <>
-      {/* Email CTA Strip matching 4 / 8 editorial grid */}
+      {/* Email CTA Strip */}
       <section className="w-full py-20 sm:py-24 bg-paper text-espresso border-t border-espresso/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4 pt-2">
@@ -94,7 +95,7 @@ export default function EmailCtaFooter({ onTriggerEasterEgg }: EmailCtaFooterPro
         </div>
       </section>
 
-      {/* Editorial Footer matching Hero & Can typography */}
+      {/* Editorial Footer */}
       <footer
         ref={footerRef}
         className="w-full bg-espresso-black text-paper pt-16 pb-10 px-5 sm:px-8 overflow-hidden"
@@ -102,13 +103,13 @@ export default function EmailCtaFooter({ onTriggerEasterEgg }: EmailCtaFooterPro
         <div className="max-w-[1440px] mx-auto space-y-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-paper/12">
             <div className="md:col-span-5 space-y-4">
-              <div className="inline-flex items-center gap-2.5">
+              <Link href="/" className="inline-flex items-center gap-2.5">
                 <svg viewBox="0 0 36 36" className="w-5 h-5 text-[#f2e5b2]" fill="currentColor">
                   <path d="M18.339 0h-.677A17.71 17.71 0 0 0 0 17.662v.677A17.71 17.71 0 0 0 17.662 36h.677A17.706 17.706 0 0 0 36 18.339v-.677A17.706 17.706 0 0 0 18.34 0m13.209 25.815-7.797-2.071 2.072 7.797-5.718-5.693L18 33.638l-2.108-7.79-5.718 5.696 2.068-7.8-7.797 2.067 5.692-5.717-7.79-2.105 7.79-2.105-5.692-5.718 7.797 2.076-2.072-7.8 5.722 5.688L18 2.344l2.105 7.786 5.718-5.693-2.072 7.797 7.797-2.068-5.692 5.722 7.785 2.105-7.785 2.104 5.688 5.718z" />
                   <circle cx="18" cy="18" r="4.1" fill="#140e0a" />
                 </svg>
                 <span className="font-serif text-xl tracking-[-0.02em]">Steeped</span>
-              </div>
+              </Link>
               <p className="text-xs sm:text-sm text-paper/65 max-w-[340px] leading-relaxed">
                 Single-origin cold brew infused with citicoline and adaptogens to help you take on the day.
               </p>
@@ -125,38 +126,44 @@ export default function EmailCtaFooter({ onTriggerEasterEgg }: EmailCtaFooterPro
               <p className="text-[10px] tracking-[0.14em] uppercase text-paper/45 mb-3">
                 Shop
               </p>
-              <a href="#products" className="block hover:text-[#f2e5b2] transition-colors">
+              <Link href="/products" className="block hover:text-[#f2e5b2] transition-colors">
+                All Cold Brews
+              </Link>
+              <Link href="/products/original-black" className="block hover:text-[#f2e5b2] transition-colors">
                 Original Black
-              </a>
-              <a href="#products" className="block hover:text-[#f2e5b2] transition-colors">
+              </Link>
+              <Link href="/products/toasted-vanilla" className="block hover:text-[#f2e5b2] transition-colors">
                 Toasted Vanilla
-              </a>
-              <a href="#products" className="block hover:text-[#f2e5b2] transition-colors">
+              </Link>
+              <Link href="/products/smooth-mocha" className="block hover:text-[#f2e5b2] transition-colors">
                 Smooth Mocha
-              </a>
-              <a href="#products" className="block hover:text-[#f2e5b2] transition-colors">
+              </Link>
+              <Link href="/products/variety-pack" className="block hover:text-[#f2e5b2] transition-colors">
                 Variety Pack
-              </a>
+              </Link>
             </div>
 
             <div className="md:col-span-2 space-y-2.5 text-xs sm:text-sm text-paper/75">
               <p className="text-[10px] tracking-[0.14em] uppercase text-paper/45 mb-3">
                 Company
               </p>
-              <a href="#teams" className="block hover:text-[#f2e5b2] transition-colors">
+              <Link href="/steeped-for-teams" className="block hover:text-[#f2e5b2] transition-colors">
                 Steeped for Teams
-              </a>
-              <a href="#reviews" className="block hover:text-[#f2e5b2] transition-colors">
-                Reviews
-              </a>
-              <a href="#faq" className="block hover:text-[#f2e5b2] transition-colors">
+              </Link>
+              <Link href="/faq" className="block hover:text-[#f2e5b2] transition-colors">
                 FAQ
-              </a>
+              </Link>
+              <Link href="/delivery-returns" className="block hover:text-[#f2e5b2] transition-colors">
+                Delivery &amp; Returns
+              </Link>
+              <Link href="/contact" className="block hover:text-[#f2e5b2] transition-colors">
+                Contact
+              </Link>
             </div>
 
             <div className="md:col-span-3 space-y-2.5 text-xs sm:text-sm text-paper/75">
               <p className="text-[10px] tracking-[0.14em] uppercase text-paper/45 mb-3">
-                Contact
+                Support
               </p>
               <a
                 href="mailto:hello@steepedcoffee.co"
@@ -164,6 +171,7 @@ export default function EmailCtaFooter({ onTriggerEasterEgg }: EmailCtaFooterPro
               >
                 hello@steepedcoffee.co
               </a>
+              <span className="block text-paper/55">Mon – Fri · 9am – 6pm EST</span>
               <span className="block text-paper/55">Instagram · TikTok · LinkedIn</span>
             </div>
           </div>
