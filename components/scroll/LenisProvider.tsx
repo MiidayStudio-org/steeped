@@ -1,11 +1,51 @@
 'use client';
 
-import React from 'react';
-import { ReactLenis } from 'lenis/react';
+import React, { useEffect, useRef } from 'react';
+import { ReactLenis, LenisRef, useLenis } from 'lenis/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+function LenisScrollTriggerSync() {
+  useLenis(() => {
+    ScrollTrigger.update();
+  });
+  return null;
+}
 
 export default function LenisProvider({ children }: { children: React.ReactNode }) {
+  const lenisRef = useRef<LenisRef>(null);
+
+  useEffect(() => {
+    const update = (time: number) => {
+      lenisRef.current?.lenis?.raf(time * 1000);
+    };
+
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(update);
+    };
+  }, []);
+
   return (
-    <ReactLenis root options={{ lerp: 0.1, duration: 1.2, syncTouch: true }}>
+    <ReactLenis
+      root
+      ref={lenisRef}
+      autoRaf={false}
+      options={{
+        lerp: 0.06,
+        smoothWheel: true,
+        syncTouch: true,
+        syncTouchLerp: 0.06,
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.4,
+        anchors: { duration: 1.35 },
+      }}
+    >
+      <LenisScrollTriggerSync />
       {children}
     </ReactLenis>
   );
